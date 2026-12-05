@@ -10,7 +10,7 @@ services:
         VITE_HOLIDAY_MODE: ${VITE_HOLIDAY_MODE:-false}
     container_name: mavicc-web
     ports:
-      - "8083:80"
+      - "127.0.0.1:8083:80"
     restart: unless-stopped
     environment:
       - NODE_ENV=production
@@ -25,7 +25,7 @@ services:
       dockerfile: Dockerfile
     container_name: mavicc-backend
     ports:
-      - "5000:5000"
+      - "127.0.0.1:5000:5000"
     restart: unless-stopped
     env_file:
       - .env
