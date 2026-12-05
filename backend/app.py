@@ -43,13 +43,39 @@ def send_contact_email():
                 'error': 'Name, email, and message are required'
             }), 400
         
+        # Optional vehicle fields
+        make = data.get('make', '').strip()
+        model = data.get('model', '').strip()
+        year = data.get('year', '').strip()
+        vin = data.get('vin', '').strip()
+        vehicle_summary = ' '.join(p for p in (year, make, model) if p).strip()
+        has_vehicle = bool(vehicle_summary or vin)
+        
         # Create email message
         msg = MIMEMultipart('alternative')
-        msg['Subject'] = f'New Contact Form Submission from {name}'
+        subject = f'New Contact Form Submission from {name}'
+        if has_vehicle:
+            subject += f' ({vehicle_summary})'
+        msg['Subject'] = subject
         msg['From'] = EMAIL_FROM
         msg['To'] = EMAIL_TO
         # Set Reply-To to the submitter's email so replies go directly to them
         msg['Reply-To'] = email
+        
+        # Vehicle info block (only included when provided)
+        vehicle_block_text = ''
+        vehicle_block_html = ''
+        if has_vehicle:
+            vehicle_lines = []
+            if vehicle_summary:
+                vehicle_lines.append(f'Vehicle: {vehicle_summary}')
+            if vin:
+                vehicle_lines.append(f'VIN: {vin}')
+            vehicle_block_text = '\n' + '\n'.join(vehicle_lines) + '\n'
+            if vehicle_summary:
+                vehicle_block_html += f'<p><strong>Vehicle:</strong> {vehicle_summary}</p>'
+            if vin:
+                vehicle_block_html += f'<p><strong>VIN:</strong> {vin}</p>'
         
         # Plain text version
         text_content = f"""
@@ -57,8 +83,7 @@ New Contact Form Submission
 
 Name: {name}
 Email: {email}
-Phone: {phone if phone else 'Not provided'}
-
+Phone: {phone if phone else 'Not provided'}{vehicle_block_text}
 Message:
 {message}
 
@@ -74,6 +99,7 @@ This email was sent from the Mavi Collision Center website contact form.
                 <p><strong>Name:</strong> {name}</p>
                 <p><strong>Email:</strong> {email}</p>
                 <p><strong>Phone:</strong> {phone if phone else 'Not provided'}</p>
+                {vehicle_block_html}
                 <p><strong>Message:</strong></p>
                 <p style="background-color: #f8f9fa; padding: 15px; border-left: 4px solid #1CA0F1;">
                     {message.replace(chr(10), '<br>')}
