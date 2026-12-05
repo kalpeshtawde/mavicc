@@ -17,6 +17,8 @@ SMTP_HOST = os.getenv('SMTP_HOST', 'smtp.zoho.com')
 SMTP_PORT = int(os.getenv('SMTP_PORT', 587))
 SMTP_USER = os.getenv('SMTP_USER')
 SMTP_PASS = os.getenv('SMTP_PASS')
+SMTP_USE_SSL = os.getenv('SMTP_USE_SSL', '').lower() in ('1', 'true', 'yes')
+SMTP_TIMEOUT = int(os.getenv('SMTP_TIMEOUT', 30))
 EMAIL_FROM = os.getenv('EMAIL_FROM', SMTP_USER)
 EMAIL_TO = os.getenv('EMAIL_TO', SMTP_USER)
 
@@ -91,10 +93,20 @@ This email was sent from the Mavi Collision Center website contact form.
         msg.attach(part2)
         
         # Send email via SMTP
-        with smtplib.SMTP(SMTP_HOST, SMTP_PORT) as server:
-            server.starttls()
+        # Use SMTP_SSL for port 465, STARTTLS for port 587; timeout prevents hung workers
+        server = (
+            smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, timeout=SMTP_TIMEOUT)
+            if SMTP_USE_SSL
+            else smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=SMTP_TIMEOUT)
+        )
+        try:
+            if not SMTP_USE_SSL:
+                server.ehlo()
+                server.starttls()
             server.login(SMTP_USER, SMTP_PASS)
             server.send_message(msg)
+        finally:
+            server.quit()
         
         print(f'Email sent successfully from {email}')
         
