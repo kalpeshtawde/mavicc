@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import SEO from '../components/SEO';
+import HeroVideo from '../components/HeroVideo';
 import { isHolidayMode } from '../holidayMode';
 
 const serviceCards = [
@@ -29,17 +30,9 @@ const Home = () => {
       <section className="relative bg-navy text-white py-20 md:py-32 overflow-hidden">
         <div className="absolute inset-0 flex justify-center">
           <div className="relative w-full max-w-7xl">
-            <div
-              className="absolute inset-0"
-              style={{
-                backgroundImage: 'url(/images/hero-background-lg.webp)',
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-                backgroundRepeat: 'no-repeat',
-              }}
-            ></div>
+            <HeroVideo />
             <div className="absolute inset-0 bg-gradient-to-r from-navy via-transparent to-navy"></div>
-            <div className="absolute inset-0 bg-gradient-to-b from-navy/80 via-navy/55 to-navy/80"></div>
+            <div className="absolute inset-0 bg-gradient-to-b from-navy/80 via-navy/50 to-navy/80"></div>
           </div>
         </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.8)' }}>
