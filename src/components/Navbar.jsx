@@ -42,7 +42,7 @@ const Navbar = () => {
             <div className="flex items-center space-x-2">
               <a
                 href="tel:+17627262000"
-                className={`flex items-center space-x-2 text-white px-3 py-2 rounded-lg font-semibold transition-colors duration-200 shadow-lg text-sm ${
+                className={`flex items-center space-x-2 whitespace-nowrap text-white px-3 py-2 rounded-lg font-semibold transition-colors duration-200 shadow-lg text-sm ${
                   isHolidayMode ? 'bg-holiday-red hover:bg-holiday-green' : 'bg-primary hover:bg-blue-600'
                 }`}
               >
@@ -53,7 +53,7 @@ const Navbar = () => {
               </a>
               <a
                 href="tel:+16786915109"
-                className="hidden sm:flex items-center space-x-2 bg-accent hover:bg-yellow-400 text-navy px-3 py-2 rounded-lg font-semibold transition-colors duration-200 shadow-lg text-sm"
+                className="hidden sm:flex items-center space-x-2 whitespace-nowrap bg-accent hover:bg-yellow-400 text-navy px-3 py-2 rounded-lg font-semibold transition-colors duration-200 shadow-lg text-sm"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
@@ -63,7 +63,7 @@ const Navbar = () => {
             </div>
           </div>
 
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden xl:flex items-center space-x-8">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
@@ -149,7 +149,7 @@ const Navbar = () => {
 
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 rounded-lg hover:bg-steel transition-colors"
+            className="xl:hidden p-2 rounded-lg hover:bg-steel transition-colors"
           >
             <div className="w-6 h-5 flex flex-col justify-between">
               <span
@@ -173,7 +173,7 @@ const Navbar = () => {
       </div>
 
       <div
-        className={`md:hidden overflow-y-auto transition-all duration-300 ease-in-out ${
+        className={`xl:hidden overflow-y-auto transition-all duration-300 ease-in-out ${
           isOpen ? 'max-h-[80vh] opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
