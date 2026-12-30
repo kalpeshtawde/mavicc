@@ -36,6 +36,11 @@
         "methods2": "Visa • Mastercard • American Express"
       }
     },
+    "certifications": {
+      "label": "Certified & Trusted",
+      "icarAlt": "I-CAR Gold Class certified collision repair",
+      "aseAlt": "ASE Certified automotive service"
+    },
     "services": {
       "title": "Our Services",
       "subtitle": "Comprehensive auto repair solutions for all your vehicle needs",
@@ -207,6 +212,14 @@
         "title": "Transparency",
         "description": "Clear explanations and detailed estimates so you know exactly what to expect."
       }
+    },
+    "certifications": {
+      "title": "Certifications",
+      "subtitle": "Recognized training and credentials behind every repair",
+      "icarTitle": "I-CAR Gold Class",
+      "icarDescription": "Our technicians are trained to I-CAR Gold Class standards, the industry benchmark for collision repair training.",
+      "aseTitle": "ASE Certified",
+      "aseDescription": "Certified by the National Institute for Automotive Service Excellence."
     },
     "team": {
       "title": "Meet Our Team",

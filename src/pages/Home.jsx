@@ -27,15 +27,15 @@ const Home = () => {
         description="Professional auto body repair, collision repair, and paint services in Roswell, GA. 25+ years of experience, free estimates, and insurance claims assistance from certified technicians."
         keywords="auto body repair, collision repair, car paint, auto body shop Roswell GA, dent repair, frame repair, insurance claims"
       />
-      <section className="relative bg-navy text-white py-20 md:py-32 overflow-hidden">
+      <section className="relative bg-navy text-white py-20 md:py-32 overflow-hidden flex items-center min-h-[560px] md:min-h-[760px]">
         <div className="absolute inset-0 flex justify-center">
           <div className="relative w-full max-w-7xl">
             <HeroVideo />
             <div className="absolute inset-0 bg-gradient-to-r from-navy via-transparent to-navy"></div>
-            <div className="absolute inset-0 bg-gradient-to-b from-navy/80 via-navy/50 to-navy/80"></div>
+            <div className="absolute inset-0 bg-gradient-to-b from-navy/60 via-navy/5 to-navy/60"></div>
           </div>
         </div>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.8)' }}>
+        <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.8)' }}>
           {isHolidayMode && (
             <div className="inline-flex items-center gap-2 bg-holiday-red text-white text-sm md:text-base font-semibold px-4 py-2 rounded-full mb-6 shadow-lg">
               <svg className="w-4 h-4 md:w-5 md:h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -124,6 +124,20 @@ const Home = () => {
                 <p className="text-slate mb-2">{t('home.badges.payment.methods1')}</p>
                 <p className="text-slate">{t('home.badges.payment.methods2')}</p>
               </div>
+            </div>
+          </div>
+
+          <div className="mt-10 pt-8 border-t border-silver">
+            <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-slate mb-6">
+              {t('home.certifications.label')}
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-8 md:gap-16">
+              <img
+                src="/images/icar-gold-class.webp"
+                alt={t('home.certifications.icarAlt')}
+                loading="lazy"
+                className="h-16 md:h-20 w-auto"
+              />
             </div>
           </div>
         </div>

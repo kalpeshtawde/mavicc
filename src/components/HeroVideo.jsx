@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 const desktop = { src: '/videos/hero-16-9.mp4', poster: '/videos/hero-16-9-poster.webp' };
 const mobile = { src: '/videos/hero-9-16.mp4', poster: '/videos/hero-9-16-poster.webp' };
 
+const BRIGHTEN = { filter: 'brightness(1.35) contrast(1.05)' };
+
 const pickSource = () => ({
   media: window.matchMedia('(max-width: 767px)').matches ? mobile : desktop,
   reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -30,7 +32,8 @@ const HeroVideo = () => {
         src={state.media.poster}
         alt=""
         aria-hidden="true"
-        className="absolute inset-0 h-full w-full object-cover opacity-80"
+        className="absolute inset-0 h-full w-full object-cover"
+        style={BRIGHTEN}
       />
     );
   }
@@ -46,7 +49,8 @@ const HeroVideo = () => {
       playsInline
       preload="auto"
       aria-hidden="true"
-      className="absolute inset-0 h-full w-full object-cover opacity-80"
+      className="absolute inset-0 h-full w-full object-cover"
+      style={BRIGHTEN}
     />
   );
 };

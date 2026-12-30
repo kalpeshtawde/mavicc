@@ -36,6 +36,11 @@
         "methods2": "Visa • Mastercard • American Express"
       }
     },
+    "certifications": {
+      "label": "Certificados y de Confianza",
+      "icarAlt": "Reparación de colisiones certificada I-CAR Gold Class",
+      "aseAlt": "Servicio automotriz certificado ASE"
+    },
     "services": {
       "title": "Nuestros Servicios",
       "subtitle": "Soluciones completas de reparación automotriz para todas sus necesidades",
@@ -207,6 +212,14 @@
         "title": "Transparencia",
         "description": "Explicaciones claras y presupuestos detallados para que sepa exactamente qué esperar."
       }
+    },
+    "certifications": {
+      "title": "Certificaciones",
+      "subtitle": "Formación y credenciales reconocidas detrás de cada reparación",
+      "icarTitle": "I-CAR Gold Class",
+      "icarDescription": "Nuestros técnicos están capacitados bajo los estándares I-CAR Gold Class, la referencia de la industria en formación para reparación de colisiones.",
+      "aseTitle": "Certificado ASE",
+      "aseDescription": "Certificado por el Instituto Nacional para la Excelencia en el Servicio Automotriz."
     },
     "team": {
       "title": "Conozca Nuestro Equipo",

@@ -128,6 +128,25 @@ const About = () => {
         </div>
       </section>
 
+      <section className="bg-white py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-4xl font-bold text-center text-navy mb-4">{t('about.certifications.title')}</h2>
+          <p className="text-center text-slate mb-12 text-lg">{t('about.certifications.subtitle')}</p>
+          <div className="grid grid-cols-1 gap-8 max-w-md mx-auto">
+            <div className="bg-softwhite rounded-lg shadow-lg p-8 flex flex-col items-center text-center">
+              <img
+                src="/images/icar-gold-class.webp"
+                alt={t('home.certifications.icarAlt')}
+                loading="lazy"
+                className="h-20 w-auto mb-6"
+              />
+              <h3 className="text-2xl font-semibold text-navy mb-3">{t('about.certifications.icarTitle')}</h3>
+              <p className="text-slate">{t('about.certifications.icarDescription')}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="bg-softwhite py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-4xl font-bold text-center text-navy mb-12">{t('about.team.title')}</h2>
