@@ -3,6 +3,19 @@ import { useTranslation } from 'react-i18next';
 import SEO from '../components/SEO';
 import { isHolidayMode } from '../holidayMode';
 
+const serviceCards = [
+  {
+    to: '/services/body-repair',
+    image: '/images/services-body-repair.webp',
+    key: 'home.services.bodyRepair',
+  },
+  {
+    to: '/services/mechanical',
+    image: '/images/services-mechanical.webp',
+    key: 'home.services.mechanical',
+  },
+];
+
 const Home = () => {
   const { t } = useTranslation();
   
@@ -148,78 +161,36 @@ const Home = () => {
           <p className="text-center text-slate mb-12 text-lg">{t('home.services.subtitle')}</p>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            {/* Body Repair Services */}
-            <Link to="/services/body-repair" className="bg-white p-8 rounded-lg shadow-lg hover:shadow-xl transition-all duration-200 group">
-              <div className={`${isHolidayMode ? 'text-holiday-red' : 'text-primary'} mb-4 group-hover:scale-110 transition-transform duration-200`}>
-                <svg className="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-                </svg>
-              </div>
-              <h3 className="text-3xl font-semibold text-navy mb-3">{t('home.services.bodyRepair.title')}</h3>
-              <p className="text-slate mb-4">
-                {t('home.services.bodyRepair.description')}
-              </p>
-              <ul className="text-slate space-y-2 mb-4">
-                <li className="flex items-start">
-                  <svg className={`w-5 h-5 ${isHolidayMode ? 'text-holiday-red' : 'text-primary'} mr-2 mt-0.5 flex-shrink-0`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span>{t('home.services.bodyRepair.service1')}</span>
-                </li>
-                <li className="flex items-start">
-                  <svg className={`w-5 h-5 ${isHolidayMode ? 'text-holiday-red' : 'text-primary'} mr-2 mt-0.5 flex-shrink-0`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span>{t('home.services.bodyRepair.service2')}</span>
-                </li>
-                <li className="flex items-start">
-                  <svg className={`w-5 h-5 ${isHolidayMode ? 'text-holiday-red' : 'text-primary'} mr-2 mt-0.5 flex-shrink-0`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span>{t('home.services.bodyRepair.service3')}</span>
-                </li>
-              </ul>
-              <span className={`${isHolidayMode ? 'text-holiday-red' : 'text-primary'} font-semibold group-hover:underline inline-flex items-center`}>
-                {t('home.services.bodyRepair.viewAll')} →
-              </span>
-            </Link>
-
-            {/* Mechanical Services */}
-            <Link to="/services/mechanical" className="bg-white p-8 rounded-lg shadow-lg hover:shadow-xl transition-all duration-200 group">
-              <div className={`${isHolidayMode ? 'text-holiday-gold' : 'text-accent'} mb-4 group-hover:scale-110 transition-transform duration-200`}>
-                <svg className="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-              </div>
-              <h3 className="text-3xl font-semibold text-navy mb-3">{t('home.services.mechanical.title')}</h3>
-              <p className="text-slate mb-4">
-                {t('home.services.mechanical.description')}
-              </p>
-              <ul className="text-slate space-y-2 mb-4">
-                <li className="flex items-start">
-                  <svg className={`w-5 h-5 ${isHolidayMode ? 'text-holiday-gold' : 'text-accent'} mr-2 mt-0.5 flex-shrink-0`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span>{t('home.services.mechanical.service1')}</span>
-                </li>
-                <li className="flex items-start">
-                  <svg className={`w-5 h-5 ${isHolidayMode ? 'text-holiday-gold' : 'text-accent'} mr-2 mt-0.5 flex-shrink-0`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span>{t('home.services.mechanical.service2')}</span>
-                </li>
-                <li className="flex items-start">
-                  <svg className={`w-5 h-5 ${isHolidayMode ? 'text-holiday-gold' : 'text-accent'} mr-2 mt-0.5 flex-shrink-0`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span>{t('home.services.mechanical.service3')}</span>
-                </li>
-              </ul>
-              <span className={`${isHolidayMode ? 'text-holiday-gold' : 'text-accent'} font-semibold group-hover:underline inline-flex items-center`}>
-                {t('home.services.mechanical.viewAll')} →
-              </span>
-            </Link>
+            {serviceCards.map((card) => (
+              <Link
+                key={card.to}
+                to={card.to}
+                className="group flex flex-col overflow-hidden bg-midnight shadow-xl transition-shadow duration-200 hover:shadow-2xl"
+              >
+                <div
+                  className="relative aspect-[4/3] overflow-hidden"
+                  style={{ clipPath: 'polygon(0 0, 100% 0, 100% 86%, 50% 100%, 0 86%)' }}
+                >
+                  <img
+                    src={card.image}
+                    alt={t(`${card.key}.imageAlt`)}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col items-center px-8 pb-12 pt-12 text-center">
+                  <h3 className="font-serif text-3xl md:text-4xl text-white mb-5">
+                    {t(`${card.key}.title`)}
+                  </h3>
+                  <p className="text-silver mb-10 max-w-sm">
+                    {t(`${card.key}.description`)}
+                  </p>
+                  <span className="mt-auto inline-block rounded-full bg-white px-10 py-3 font-semibold text-midnight transition-colors duration-200 group-hover:bg-accent">
+                    {t(`${card.key}.viewAll`)}
+                  </span>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

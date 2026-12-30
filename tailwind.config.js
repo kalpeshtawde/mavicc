@@ -8,6 +8,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ['"Nunito Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        serif: ['"Playfair Display"', 'Georgia', 'ui-serif', 'serif'],
       },
       colors: {
         primary: '#1CA0F1',

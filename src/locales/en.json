@@ -45,6 +45,7 @@
         "service1": "Collision & Accident Repair",
         "service2": "Auto Painting & Refinishing",
         "service3": "Paintless Dent Repair (PDR)",
+        "imageAlt": "White sedan raised on a lift in a collision repair shop",
         "viewAll": "View All Services"
       },
       "mechanical": {
@@ -53,6 +54,7 @@
         "service1": "Engine Repair & Rebuilding",
         "service2": "Transmission Service & Repair",
         "service3": "Brake Service & Repair",
+        "imageAlt": "Technician tightening a bolt in a car engine bay",
         "viewAll": "View All Services"
       }
     },

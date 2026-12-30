@@ -1,0 +1,15 @@
+# Keep secrets out of the build context. VITE_HOLIDAY_MODE is supplied
+# as a build arg (see Dockerfile), never from a .env file.
+.env
+.env.local
+.env.production
+
+node_modules
+dist
+dist-ssr
+backend
+
+.git
+.github
+.DS_Store
+*.log

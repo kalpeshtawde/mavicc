@@ -45,6 +45,7 @@
         "service1": "Reparación de Colisiones y Accidentes",
         "service2": "Pintura y Refinamiento Automotriz",
         "service3": "Reparación de Abolladuras sin Pintura (PDR)",
+        "imageAlt": "Sedán blanco elevado en un taller de reparación de carrocería",
         "viewAll": "Ver Todos los Servicios"
       },
       "mechanical": {
@@ -53,6 +54,7 @@
         "service1": "Reparación y Reconstrucción de Motores",
         "service2": "Servicio y Reparación de Transmisión",
         "service3": "Servicio y Reparación de Frenos",
+        "imageAlt": "Técnico apretando un perno en el compartimiento del motor",
         "viewAll": "Ver Todos los Servicios"
       }
     },
